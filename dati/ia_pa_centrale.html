@@ -16,3 +16,195 @@
       <p class="subtitle">Ricognizione delle Pubbliche Amministrazioni Centrali — Rapporto AgID 2025</p>
     </div>
   </header>
+
+  <main>
+    <!-- METADATI E FONTI PRIMA DEI GRAFICI -->
+    <section id="fonti-metadati" aria-labelledby="titolo-metadati">
+      <div class="data-disclaimer">
+        <strong>Fonte ufficiale verificata:</strong>
+        AgID – Agenzia per l'Italia Digitale, <em>L'Intelligenza Artificiale nella Pubblica Amministrazione – Rapporto 2025. Ricognizione delle PA centrali</em> (rilevazione 25 settembre – 10 ottobre 2024, in collaborazione con Osservatorio Agenda Digitale del Politecnico di Milano, CDP e programma InvestEU).
+        File sorgente: <code>dati/grafici/ia_pa_centrale.json</code>.
+      </div>
+
+      <h2 id="titolo-metadati">Quadro dell'Indagine e Campione</h2>
+      <p class="section-subtitle">Metadati metodologici e numeri complessivi della rilevazione AgID 2025.</p>
+      <ul id="lista-metadati-indagine"></ul>
+
+      <article class="chart-card">
+        <h3>0. Campione della Rilevazione (Bar Chart)</h3>
+        <p class="chart-desc">Organizzazioni coinvolte, rispondenti, enti con iniziative AI e progetti censiti.</p>
+        <div id="chart-campione" class="chart-container" role="img" aria-label="Grafico a barre sul campione dell'indagine AgID 2025"></div>
+      </article>
+    </section>
+
+    <!-- GRUPPO 1: ENTI E PROGETTI -->
+    <section id="gruppo-enti-progetti" aria-labelledby="titolo-enti-progetti">
+      <h2 id="titolo-enti-progetti">1. Enti e Progetti</h2>
+      <p class="section-subtitle">Tipologia delle amministrazioni, settori di intervento, obiettivi, stato di avanzamento, geografia e modelli di impatto.</p>
+
+      <article class="chart-card">
+        <h3>1.1 Classificazione Enti iPA (%)</h3>
+        <p class="chart-desc">Ripartizione percentuale degli enti rispondenti per categoria iPA.</p>
+        <div id="chart-classificazione-ipa" class="chart-container" role="img" aria-label="Grafico a barre sulla classificazione enti iPA"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>1.2 Ambiti Settoriali degli Enti (Conteggio)</h3>
+        <p class="chart-desc">Numero di amministrazioni con progetti AI suddivise per settore.</p>
+        <div id="chart-ambiti-settoriali" class="chart-container" role="img" aria-label="Grafico a barre sugli ambiti settoriali degli enti"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>1.3 Obiettivi Principali dei Progetti (%)</h3>
+        <p class="chart-desc">Finalità dichiarate per le iniziative di Intelligenza Artificiale nella PA centrale.</p>
+        <div id="chart-obiettivi" class="chart-container" role="img" aria-label="Grafico a barre sugli obiettivi principali dei progetti"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>1.4 Stato di Avanzamento dei Progetti (%)</h3>
+        <p class="chart-desc">Quota di progetti operativi, in fase di Proof of Concept (PoC) e annunciati.</p>
+        <div id="chart-stato-progetti" class="chart-container" role="img" aria-label="Grafico sullo stato di avanzamento dei progetti"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>1.5 Estensione Geografica (%)</h3>
+        <p class="chart-desc">Scala territoriale di applicazione delle iniziative censite.</p>
+        <div id="chart-estensione-geo" class="chart-container" role="img" aria-label="Grafico sull'estensione geografica dei progetti"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>1.6 Modello di Impatto (%)</h3>
+        <p class="chart-desc">Destinatari principali delle soluzioni: G2G, G2C e G2B.</p>
+        <div id="chart-modello-impatto" class="chart-container" role="img" aria-label="Grafico sul modello di impatto G2G, G2C, G2B"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>1.7 Distribuzione per Categoria COFOG (Conteggio)</h3>
+        <p class="chart-desc">Classificazione funzionale della spesa pubblica associata ai progetti AI.</p>
+        <div id="chart-cofog" class="chart-container" role="img" aria-label="Grafico a barre sulla distribuzione COFOG"></div>
+      </article>
+    </section>
+
+    <!-- GRUPPO 2: TECNOLOGIE E DATI -->
+    <section id="gruppo-tecnologie-dati" aria-labelledby="titolo-tecnologie-dati">
+      <h2 id="titolo-tecnologie-dati">2. Tecnologie e Dati</h2>
+      <p class="section-subtitle">Ambiti applicativi, paradigmi di Intelligenza Artificiale, fonti di addestramento e qualità dei dati.</p>
+
+      <article class="chart-card">
+        <h3>2.1 Ambiti Applicativi (%)</h3>
+        <p class="chart-desc">Tipologie funzionali di applicazione AI impiegate nei progetti.</p>
+        <div id="chart-ambiti-applicativi" class="chart-container" role="img" aria-label="Grafico a barre sugli ambiti applicativi AI"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>2.2 Campi IA e Tecnologie (%)</h3>
+        <p class="chart-desc">Approcci tecnologici utilizzati (Machine Learning, AI generativa, Deep Learning, modellazione statistica).</p>
+        <div id="chart-campi-ia" class="chart-container" role="img" aria-label="Grafico a barre sui campi IA"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>2.3 Fonti Dati per l'Addestramento (%)</h3>
+        <p class="chart-desc">Provenienza dei dataset utilizzati per addestrare o alimentare i modelli.</p>
+        <div id="chart-fonti-dati" class="chart-container" role="img" aria-label="Grafico a barre sulle fonti dati di addestramento"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>2.4 Qualità dei Dati — Standard ISO/IEC 25012 (%)</h3>
+        <p class="chart-desc">Livello di conformità dei dati ai requisiti qualitativi ISO/IEC 25012.</p>
+        <div id="chart-qualita-dati" class="chart-container" role="img" aria-label="Grafico sulla qualità dei dati ISO/IEC 25012"></div>
+      </article>
+    </section>
+
+    <!-- GRUPPO 3: PROCUREMENT E FINANZIAMENTI -->
+    <section id="gruppo-procurement" aria-labelledby="titolo-procurement">
+      <h2 id="titolo-procurement">3. Procurement e Finanziamenti</h2>
+      <p class="section-subtitle">Valori economici medi, composizione Capex/Opex e canali di finanziamento.</p>
+
+      <article class="chart-card">
+        <h3>3.1 Valori Medi Economici (mln €)</h3>
+        <p class="chart-desc">Valore medio per contratto e per singolo progetto in milioni di euro.</p>
+        <div id="chart-valori-economici" class="chart-container" role="img" aria-label="Grafico sui valori medi economici in milioni di euro"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>3.2 Ripartizione Costi Capex vs Opex (%)</h3>
+        <p class="chart-desc">Incidenza media delle spese in conto capitale (Capex) e operative (Opex).</p>
+        <div id="chart-capex-opex" class="chart-container" role="img" aria-label="Grafico sulla ripartizione costi Capex e Opex"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>3.3 Fonti di Finanziamento (%)</h3>
+        <p class="chart-desc">Origine delle risorse finanziarie impiegate per i progetti AI.</p>
+        <div id="chart-finanziamenti" class="chart-container" role="img" aria-label="Grafico sulle fonti di finanziamento"></div>
+      </article>
+    </section>
+
+    <!-- GRUPPO 4: STAKEHOLDER E COMPETENZE -->
+    <section id="gruppo-stakeholder" aria-labelledby="titolo-stakeholder">
+      <h2 id="titolo-stakeholder">4. Stakeholder e Competenze</h2>
+      <p class="section-subtitle">Modalità di sviluppo e realizzazione delle soluzioni AI nelle amministrazioni centrali.</p>
+
+      <article class="chart-card">
+        <h3>4.1 Modalità di Realizzazione (%)</h3>
+        <p class="chart-desc">Confronto tra sviluppo affidato all'esterno e realizzazione con competenze interne.</p>
+        <div id="chart-realizzazione" class="chart-container" role="img" aria-label="Grafico sulla modalità di realizzazione interna ed esterna"></div>
+      </article>
+    </section>
+
+    <!-- GRUPPO 5: IMPATTO E KPI -->
+    <section id="gruppo-impatto-kpi" aria-labelledby="titolo-impatto-kpi">
+      <h2 id="titolo-impatto-kpi">5. Impatto e KPI</h2>
+      <p class="section-subtitle">Misurazione delle performance tramite KPI e impatti attesi sui servizi e sull'amministrazione.</p>
+
+      <article class="chart-card">
+        <h3>5.1 Presenza di KPI di Impatto (%)</h3>
+        <p class="chart-desc">Quota di progetti dotati di indicatori formalizzati per misurare i risultati.</p>
+        <div id="chart-kpi" class="chart-container" role="img" aria-label="Grafico sulla presenza di KPI di impatto"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>5.2 Impatti Attesi sui Servizi (%)</h3>
+        <p class="chart-desc">Benefici previsti sull'erogazione e sulla qualità dei servizi pubblici.</p>
+        <div id="chart-impatti-servizi" class="chart-container" role="img" aria-label="Grafico sugli impatti attesi sui servizi"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>5.3 Impatti Attesi sull'Amministrazione (%)</h3>
+        <p class="chart-desc">Benefici organizzativi e operativi attesi all'interno degli enti.</p>
+        <div id="chart-impatti-amministrazione" class="chart-container" role="img" aria-label="Grafico sugli impatti attesi sull'amministrazione"></div>
+      </article>
+    </section>
+
+    <!-- GRUPPO 6: CRITICITÀ E AI ACT -->
+    <section id="gruppo-criticita-ai-act" aria-labelledby="titolo-criticita-ai-act">
+      <h2 id="titolo-criticita-ai-act">6. Criticità e Conformità AI Act</h2>
+      <p class="section-subtitle">Ostacoli riscontrati durante l'implementazione e posizionamento rispetto alle classi di rischio del Regolamento UE AI Act.</p>
+
+      <article class="chart-card">
+        <h3>6.1 Criticità Riscontrate (%)</h3>
+        <p class="chart-desc">Principali difficoltà segnalate dalle amministrazioni nella realizzazione dei progetti.</p>
+        <div id="chart-criticita" class="chart-container" role="img" aria-label="Grafico sulle criticità riscontrate"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>6.2 AI Act — Rischio Inaccettabile (%)</h3>
+        <p class="chart-desc">Verifica di eventuali applicazioni rientranti nelle pratiche vietate dall'AI Act.</p>
+        <div id="chart-ai-act-inaccettabile" class="chart-container" role="img" aria-label="Grafico AI Act rischio inaccettabile"></div>
+      </article>
+
+      <article class="chart-card">
+        <h3>6.3 AI Act — Ambiti ad Alto Rischio (%)</h3>
+        <p class="chart-desc">Distribuzione dei progetti rispetto agli ambiti classificati ad alto rischio dal Regolamento UE.</p>
+        <div id="chart-ai-act-alto-rischio" class="chart-container" role="img" aria-label="Grafico AI Act ambiti ad alto rischio"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Università degli Studi di Genova (UniGe) — Data Visualization | Fonte dati: AgID Rapporto 2025</p>
+  </footer>
+
+  <div id="tooltip" class="chart-tooltip" hidden></div>
+  <script src="../ia_pa_centrale.js" defer></script>
+</body>
+</html>
