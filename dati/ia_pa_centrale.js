@@ -30,6 +30,13 @@ document.addEventListener("DOMContentLoaded", () => {
     return el;
   };
 
+  function calcLeftMargin(labels, minMargin = 180, maxMargin = 340) {
+    if (!Array.isArray(labels) || labels.length === 0) return minMargin;
+    const longest = Math.max(...labels.map((s) => String(s || "").length));
+    const estimated = Math.round(longest * 7.2 + 24);
+    return Math.max(minMargin, Math.min(maxMargin, estimated));
+  }
+
   function renderMetadati(meta) {
     const ul = document.getElementById("lista-metadati-indagine");
     if (!ul || !meta) return;
@@ -40,22 +47,331 @@ document.addEventListener("DOMContentLoaded", () => {
       `<strong>Periodo di rilevazione:</strong> dal ${meta.periodo_rilevazione.inizio} al ${meta.periodo_rilevazione.fine}`,
       `<strong>Collaborazioni:</strong> ${meta.collaborazioni.join("; ")}`
     ];
-/*
+
     if (Array.isArray(meta.campione) && meta.campione.length > 0) {
       const sintesiCampione = meta.campione
-        .map((item) => `${item.voce}: ${item.valore}`)
+        .map((item) => {
+          const suffisso = item.voce.includes("(%)") ? "%" : "";
+          return `${item.voce}: ${item.valore}${suffisso}`;
+        })
         .join(" · ");
-      righe.push(`<strong>Campione e progetti:</strong> ${sintesiCampione}`);
-    }*/
+      righe.push(`<strong>Sintesi campione:</strong> ${sintesiCampione}`);
+    }
 
     ul.innerHTML = righe.map((r) => `<li>${r}</li>`).join("");
   }
 
-  function calcLeftMargin(labels, minMargin = 180, maxMargin = 340) {
-    if (!Array.isArray(labels) || labels.length === 0) return minMargin;
-    const longest = Math.max(...labels.map((s) => String(s || "").length));
-    const estimated = Math.round(longest * 7.2 + 24);
-    return Math.max(minMargin, Math.min(maxMargin, estimated));
+  function renderCampioneOrganizzazioni(campione) {
+    const container = document.getElementById("chart-campione-organizzazioni");
+    if (!container || !Array.isArray(campione)) return;
+
+    const coinvolte = campione.find((d) => d.voce === "Organizzazioni coinvolte");
+    const rispondenti = campione.find((d) => d.voce === "Organizzazioni rispondenti");
+    const tasso = campione.find((d) => d.voce === "Tasso di risposta (%)");
+
+    const items = [coinvolte, rispondenti].filter(Boolean);
+    if (items.length === 0) return;
+
+    const colors = ["#002677", "#007C58"];
+    const width = 760;
+    const height = 270;
+    const margin = { top: 24, right: 30, bottom: 52, left: 55 };
+    const plotW = width - margin.left - margin.right;
+    const plotH = height - margin.top - margin.bottom;
+    const maxVal = Math.max(...items.map((d) => Number(d.valore) || 0), 10);
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}` });
+
+    const ticks = 4;
+    for (let i = 0; i <= ticks; i++) {
+      const tickVal = Math.round((maxVal / ticks) * i);
+      const y = margin.top + plotH - (tickVal / maxVal) * plotH;
+
+      svg.appendChild(
+        svgEl("line", {
+          x1: margin.left,
+          y1: y,
+          x2: width - margin.right,
+          y2: y,
+          stroke: "#e2e8f0",
+          "stroke-width": "1"
+        })
+      );
+
+      const tickTxt = svgEl("text", {
+        x: margin.left - 10,
+        y: y + 4,
+        "text-anchor": "end",
+        "font-size": "11",
+        fill: "#555555"
+      });
+      tickTxt.textContent = `${tickVal}`;
+      svg.appendChild(tickTxt);
+    }
+
+    const slotW = plotW / items.length;
+    const barW = Math.min(120, slotW * 0.45);
+
+    items.forEach((d, idx) => {
+      const val = Number(d.valore) || 0;
+      const h = (val / maxVal) * plotH;
+      const x = margin.left + idx * slotW + (slotW - barW) / 2;
+      const y = margin.top + plotH - h;
+      const col = colors[idx % colors.length];
+
+      const rect = svgEl("rect", {
+        x,
+        y,
+        width: barW,
+        height: Math.max(h, 2),
+        rx: 4,
+        fill: col
+      });
+
+      const extraInfo =
+        d.voce === "Organizzazioni rispondenti" && tasso
+          ? ` (${tasso.valore}% delle organizzazioni coinvolte)`
+          : "";
+
+      rect.addEventListener("mouseenter", (e) => showTip(e, `${d.voce}: ${val}${extraInfo}`));
+      rect.addEventListener("mousemove", moveTip);
+      rect.addEventListener("mouseleave", hideTip);
+      svg.appendChild(rect);
+
+      const valTxt = svgEl("text", {
+        x: x + barW / 2,
+        y: y - 7,
+        "text-anchor": "middle",
+        "font-size": "12",
+        "font-weight": "600",
+        fill: "#002677"
+      });
+      valTxt.textContent =
+        d.voce === "Organizzazioni rispondenti" && tasso
+          ? `${val} (${tasso.valore}%)`
+          : `${val}`;
+      svg.appendChild(valTxt);
+
+      const catTxt = svgEl("text", {
+        x: x + barW / 2,
+        y: height - 18,
+        "text-anchor": "middle",
+        "font-size": "12",
+        fill: "#2b2b2b"
+      });
+      catTxt.textContent =
+        d.voce === "Organizzazioni rispondenti" ? "Rispondenti (di cui)" : d.voce;
+      svg.appendChild(catTxt);
+    });
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  function renderCampioneEntiAI(campione) {
+    const container = document.getElementById("chart-campione-enti-ai");
+    if (!container || !Array.isArray(campione)) return;
+
+    const entiAI = campione.find((d) => d.voce === "Enti con iniziative AI");
+    if (!entiAI) return;
+
+    const val = Number(entiAI.valore) || 0;
+    const width = 760;
+    const height = 130;
+    const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}` });
+
+    const card = svgEl("rect", {
+      x: 16,
+      y: 14,
+      width: width - 32,
+      height: height - 28,
+      rx: 6,
+      fill: "#f4f6f9",
+      stroke: "#d1d8e0",
+      "stroke-width": "1"
+    });
+    card.addEventListener("mouseenter", (e) => showTip(e, `${entiAI.voce}: ${val}`));
+    card.addEventListener("mousemove", moveTip);
+    card.addEventListener("mouseleave", hideTip);
+    svg.appendChild(card);
+
+    const accent = svgEl("rect", {
+      x: 16,
+      y: 14,
+      width: 8,
+      height: height - 28,
+      rx: 3,
+      fill: "#007C58"
+    });
+    svg.appendChild(accent);
+
+    const numTxt = svgEl("text", {
+      x: 48,
+      y: 76,
+      "font-size": "34",
+      "font-weight": "700",
+      fill: "#007C58"
+    });
+    numTxt.textContent = `${val}`;
+    svg.appendChild(numTxt);
+
+    const titleTxt = svgEl("text", {
+      x: 125,
+      y: 62,
+      "font-size": "15",
+      "font-weight": "600",
+      fill: "#002677"
+    });
+    titleTxt.textContent = entiAI.voce;
+    svg.appendChild(titleTxt);
+
+    const subTxt = svgEl("text", {
+      x: 125,
+      y: 84,
+      "font-size": "12",
+      fill: "#555555"
+    });
+    subTxt.textContent = "Dato distinto relativo alle amministrazioni con almeno un'iniziativa AI";
+    svg.appendChild(subTxt);
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  function renderCampioneProgettiPie(campione) {
+    const container = document.getElementById("chart-campione-progetti");
+    if (!container || !Array.isArray(campione)) return;
+
+    const totale = campione.find((d) => d.voce === "Progetti censiti totali");
+    const infra = campione.find((d) => d.voce === "Progetti su infrastrutture sociali e sostenibili");
+    const altri = campione.find((d) => d.voce === "Progetti in altri ambiti");
+
+    const fette = [infra, altri].filter(Boolean);
+    if (fette.length === 0) return;
+
+    const totalVal = totale
+      ? Number(totale.valore) || 1
+      : fette.reduce((acc, d) => acc + (Number(d.valore) || 0), 0) || 1;
+
+    const colors = ["#007C58", "#002677"];
+
+    const legend = document.createElement("div");
+    legend.className = "chart-legend";
+    fette.forEach((d, idx) => {
+      const val = Number(d.valore) || 0;
+      const pct = Math.round((val / totalVal) * 100);
+      const item = document.createElement("span");
+      item.className = "legend-item";
+
+      const swatch = document.createElement("span");
+      swatch.className = "legend-swatch";
+      swatch.style.backgroundColor = colors[idx % colors.length];
+
+      const txt = document.createElement("span");
+      txt.textContent = `${d.voce}: ${val} (${pct}%)`;
+
+      item.appendChild(swatch);
+      item.appendChild(txt);
+      legend.appendChild(item);
+    });
+
+    const width = 760;
+    const height = 270;
+    const cx = 170;
+    const cy = 135;
+    const r = 102;
+    const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}` });
+
+    let startAngle = -Math.PI / 2;
+
+    fette.forEach((d, idx) => {
+      const val = Number(d.valore) || 0;
+      const sliceAngle = (val / totalVal) * Math.PI * 2;
+      const endAngle = startAngle + sliceAngle;
+      const largeArc = sliceAngle > Math.PI ? 1 : 0;
+
+      const x1 = cx + r * Math.cos(startAngle);
+      const y1 = cy + r * Math.sin(startAngle);
+      const x2 = cx + r * Math.cos(endAngle);
+      const y2 = cy + r * Math.sin(endAngle);
+
+      const pathData = [
+        `M ${cx} ${cy}`,
+        `L ${x1} ${y1}`,
+        `A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2}`,
+        "Z"
+      ].join(" ");
+
+      const pct = Math.round((val / totalVal) * 100);
+      const slice = svgEl("path", {
+        d: pathData,
+        fill: colors[idx % colors.length],
+        stroke: "#ffffff",
+        "stroke-width": "2"
+      });
+      slice.addEventListener("mouseenter", (e) =>
+        showTip(e, `${d.voce}: ${val} su ${totalVal} (${pct}%)`)
+      );
+      slice.addEventListener("mousemove", moveTip);
+      slice.addEventListener("mouseleave", hideTip);
+      svg.appendChild(slice);
+
+      const midAngle = startAngle + sliceAngle / 2;
+      const lx = cx + r * 0.58 * Math.cos(midAngle);
+      const ly = cy + r * 0.58 * Math.sin(midAngle);
+      const lbl = svgEl("text", {
+        x: lx,
+        y: ly + 4,
+        "text-anchor": "middle",
+        "font-size": "12",
+        "font-weight": "600",
+        fill: "#ffffff"
+      });
+      lbl.textContent = `${val} (${pct}%)`;
+      svg.appendChild(lbl);
+
+      startAngle = endAngle;
+    });
+
+    const summaryTitle = svgEl("text", {
+      x: 320,
+      y: 88,
+      "font-size": "14",
+      "font-weight": "700",
+      fill: "#002677"
+    });
+    summaryTitle.textContent = `Totale progetti censiti: ${totalVal}`;
+    svg.appendChild(summaryTitle);
+
+    fette.forEach((d, idx) => {
+      const val = Number(d.valore) || 0;
+      const pct = Math.round((val / totalVal) * 100);
+      const rowY = 122 + idx * 34;
+
+      svg.appendChild(
+        svgEl("rect", {
+          x: 320,
+          y: rowY - 12,
+          width: 14,
+          height: 14,
+          rx: 3,
+          fill: colors[idx % colors.length]
+        })
+      );
+
+      const rowTxt = svgEl("text", {
+        x: 342,
+        y: rowY,
+        "font-size": "12",
+        fill: "#2b2b2b"
+      });
+      rowTxt.textContent = `${d.voce}: ${val} (${pct}%)`;
+      svg.appendChild(rowTxt);
+    });
+
+    container.innerHTML = "";
+    container.appendChild(legend);
+    container.appendChild(svg);
   }
 
   function renderHorizontalBarChart(containerId, items, options = {}) {
@@ -233,10 +549,9 @@ document.addEventListener("DOMContentLoaded", () => {
     })
     .then((data) => {
       renderMetadati(data.metadati_indagine);
-      renderHorizontalBarChart("chart-campione", data.metadati_indagine.campione, {
-        unit: "",
-        fill: "#007C58"
-      });
+      renderCampioneOrganizzazioni(data.metadati_indagine.campione);
+      renderCampioneEntiAI(data.metadati_indagine.campione);
+      renderCampioneProgettiPie(data.metadati_indagine.campione);
 
       const g1 = data.enti_e_progetti;
       renderHorizontalBarChart("chart-classificazione-ipa", g1.classificazione_enti_ipa_percentuale, {
