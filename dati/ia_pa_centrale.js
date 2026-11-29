@@ -238,26 +238,19 @@ document.addEventListener("DOMContentLoaded", () => {
     container.appendChild(svg);
   }
 
-  function renderCampioneProgettiPie(campione) {
-    const container = document.getElementById("chart-campione-progetti");
-    if (!container || !Array.isArray(campione)) return;
+  function renderPieChart(containerId, items, options = {}) {
+    const container = document.getElementById(containerId);
+    if (!container || !Array.isArray(items) || items.length === 0) return;
 
-    const totale = campione.find((d) => d.voce === "Progetti censiti totali");
-    const infra = campione.find((d) => d.voce === "Progetti su infrastrutture sociali e sostenibili");
-    const altri = campione.find((d) => d.voce === "Progetti in altri ambiti");
-
-    const fette = [infra, altri].filter(Boolean);
-    if (fette.length === 0) return;
-
-    const totalVal = totale
-      ? Number(totale.valore) || 1
-      : fette.reduce((acc, d) => acc + (Number(d.valore) || 0), 0) || 1;
-
-    const colors = ["#007C58", "#002677"];
+    const unit = options.unit ?? "";
+    const colors = options.colors || ["#007C58", "#002677", "#2b6cb0", "#68a691", "#4a5568", "#718096"];
+    const totalVal =
+      options.total ??
+      (items.reduce((acc, d) => acc + (Number(d.valore) || 0), 0) || 1);
 
     const legend = document.createElement("div");
     legend.className = "chart-legend";
-    fette.forEach((d, idx) => {
+    items.forEach((d, idx) => {
       const val = Number(d.valore) || 0;
       const pct = Math.round((val / totalVal) * 100);
       const item = document.createElement("span");
@@ -268,7 +261,7 @@ document.addEventListener("DOMContentLoaded", () => {
       swatch.style.backgroundColor = colors[idx % colors.length];
 
       const txt = document.createElement("span");
-      txt.textContent = `${d.voce}: ${val} (${pct}%)`;
+      txt.textContent = `${d.voce}: ${val}${unit} (${pct}%)`;
 
       item.appendChild(swatch);
       item.appendChild(txt);
@@ -276,15 +269,18 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     const width = 760;
-    const height = 270;
-    const cx = 170;
-    const cy = 135;
-    const r = 102;
+    const rowStep = 28;
+    const summaryStartY = 72;
+    const minHeightForRows = summaryStartY + items.length * rowStep + 24;
+    const height = Math.max(270, minHeightForRows);
+    const cx = 155;
+    const cy = Math.min(135, height / 2);
+    const r = 98;
     const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}` });
 
     let startAngle = -Math.PI / 2;
 
-    fette.forEach((d, idx) => {
+    items.forEach((d, idx) => {
       const val = Number(d.valore) || 0;
       const sliceAngle = (val / totalVal) * Math.PI * 2;
       const endAngle = startAngle + sliceAngle;
@@ -310,63 +306,245 @@ document.addEventListener("DOMContentLoaded", () => {
         "stroke-width": "2"
       });
       slice.addEventListener("mouseenter", (e) =>
-        showTip(e, `${d.voce}: ${val} su ${totalVal} (${pct}%)`)
+        showTip(e, `${d.voce}: ${val}${unit} (${pct}%)`)
       );
       slice.addEventListener("mousemove", moveTip);
       slice.addEventListener("mouseleave", hideTip);
       svg.appendChild(slice);
 
-      const midAngle = startAngle + sliceAngle / 2;
-      const lx = cx + r * 0.58 * Math.cos(midAngle);
-      const ly = cy + r * 0.58 * Math.sin(midAngle);
-      const lbl = svgEl("text", {
-        x: lx,
-        y: ly + 4,
-        "text-anchor": "middle",
-        "font-size": "12",
-        "font-weight": "600",
-        fill: "#ffffff"
-      });
-      lbl.textContent = `${val} (${pct}%)`;
-      svg.appendChild(lbl);
+      if (pct >= 8) {
+        const midAngle = startAngle + sliceAngle / 2;
+        const lx = cx + r * 0.62 * Math.cos(midAngle);
+        const ly = cy + r * 0.62 * Math.sin(midAngle);
+        const lbl = svgEl("text", {
+          x: lx,
+          y: ly + 4,
+          "text-anchor": "middle",
+          "font-size": "11.5",
+          "font-weight": "600",
+          fill: "#ffffff"
+        });
+        lbl.textContent = `${pct}%`;
+        svg.appendChild(lbl);
+      }
 
       startAngle = endAngle;
     });
 
     const summaryTitle = svgEl("text", {
-      x: 320,
-      y: 88,
+      x: 295,
+      y: 44,
       "font-size": "14",
       "font-weight": "700",
       fill: "#002677"
     });
-    summaryTitle.textContent = `Totale progetti censiti: ${totalVal}`;
+    summaryTitle.textContent = options.summaryTitle || `Totale: ${totalVal}${unit}`;
     svg.appendChild(summaryTitle);
 
-    fette.forEach((d, idx) => {
+    items.forEach((d, idx) => {
       const val = Number(d.valore) || 0;
       const pct = Math.round((val / totalVal) * 100);
-      const rowY = 122 + idx * 34;
+      const rowY = summaryStartY + idx * rowStep;
 
       svg.appendChild(
         svgEl("rect", {
-          x: 320,
-          y: rowY - 12,
-          width: 14,
-          height: 14,
+          x: 295,
+          y: rowY - 11,
+          width: 13,
+          height: 13,
           rx: 3,
           fill: colors[idx % colors.length]
         })
       );
 
       const rowTxt = svgEl("text", {
-        x: 342,
+        x: 316,
         y: rowY,
         "font-size": "12",
         fill: "#2b2b2b"
       });
-      rowTxt.textContent = `${d.voce}: ${val} (${pct}%)`;
+      rowTxt.textContent = `${d.voce}: ${val}${unit} (${pct}%)`;
       svg.appendChild(rowTxt);
+    });
+
+    container.innerHTML = "";
+    container.appendChild(legend);
+    container.appendChild(svg);
+  }
+
+  function renderCampioneProgettiPie(campione) {
+    const container = document.getElementById("chart-campione-progetti");
+    if (!container || !Array.isArray(campione)) return;
+
+    const totale = campione.find((d) => d.voce === "Progetti censiti totali");
+    const infra = campione.find((d) => d.voce === "Progetti su infrastrutture sociali e sostenibili");
+    const altri = campione.find((d) => d.voce === "Progetti in altri ambiti");
+
+    const fette = [infra, altri].filter(Boolean);
+    if (fette.length === 0) return;
+
+    const totalVal = totale
+      ? Number(totale.valore) || 1
+      : fette.reduce((acc, d) => acc + (Number(d.valore) || 0), 0) || 1;
+
+    renderPieChart("chart-campione-progetti", fette, {
+      unit: "",
+      total: totalVal,
+      colors: ["#007C58", "#002677"],
+      summaryTitle: `Totale progetti censiti: ${totalVal}`
+    });
+  }
+
+  function renderAiActStackedChart(containerId, items62, items63) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const rows = [
+      {
+        codice: "6.2 Rischio inaccettabile",
+        items: Array.isArray(items62) ? items62 : []
+      },
+      {
+        codice: "6.3 Alto rischio",
+        items: Array.isArray(items63) ? items63 : []
+      }
+    ].filter((r) => r.items.length > 0);
+
+    if (rows.length === 0) return;
+
+    const palette = [
+      "#002677",
+      "#007C58",
+      "#2b6cb0",
+      "#68a691",
+      "#4a5568",
+      "#3182ce",
+      "#2c7a7b",
+      "#718096"
+    ];
+
+    const allVoci = [];
+    rows.forEach((r) => {
+      r.items.forEach((d) => {
+        if (!allVoci.includes(d.voce)) allVoci.push(d.voce);
+      });
+    });
+
+    const colorMap = new Map();
+    allVoci.forEach((voce, idx) => {
+      colorMap.set(voce, palette[idx % palette.length]);
+    });
+
+    const legend = document.createElement("div");
+    legend.className = "chart-legend";
+    allVoci.forEach((voce) => {
+      const col = colorMap.get(voce);
+      const item = document.createElement("span");
+      item.className = "legend-item";
+
+      const swatch = document.createElement("span");
+      swatch.className = "legend-swatch";
+      swatch.style.backgroundColor = col;
+
+      const txt = document.createElement("span");
+      txt.textContent = voce;
+
+      item.appendChild(swatch);
+      item.appendChild(txt);
+      legend.appendChild(item);
+    });
+
+    const width = 760;
+    const rowH = 66;
+    const marginTop = 14;
+    const marginBottom = 26;
+    const marginLeft = calcLeftMargin(rows.map((r) => r.codice), 165, 220);
+    const marginRight = 24;
+    const barH = 34;
+    const plotW = width - marginLeft - marginRight;
+    const height = marginTop + marginBottom + rows.length * rowH;
+
+    const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}` });
+
+    [0, 25, 50, 75, 100].forEach((tick) => {
+      const x = marginLeft + (tick / 100) * plotW;
+      svg.appendChild(
+        svgEl("line", {
+          x1: x,
+          y1: marginTop,
+          x2: x,
+          y2: height - marginBottom,
+          stroke: "#e2e8f0",
+          "stroke-width": "1"
+        })
+      );
+
+      const tickTxt = svgEl("text", {
+        x,
+        y: height - 8,
+        "text-anchor": "middle",
+        "font-size": "11",
+        fill: "#555555"
+      });
+      tickTxt.textContent = `${tick}%`;
+      svg.appendChild(tickTxt);
+    });
+
+    rows.forEach((row, rIdx) => {
+      const y = marginTop + rIdx * rowH;
+      const barY = y + (rowH - barH) / 2;
+
+      const lbl = svgEl("text", {
+        x: marginLeft - 10,
+        y: barY + 21,
+        "text-anchor": "end",
+        "font-size": "12",
+        "font-weight": "600",
+        fill: "#2b2b2b"
+      });
+      lbl.textContent = row.codice;
+      svg.appendChild(lbl);
+
+      const rowTotal =
+        row.items.reduce((acc, d) => acc + (Number(d.valore) || 0), 0) || 100;
+      let curX = marginLeft;
+
+      row.items.forEach((d) => {
+        const val = Number(d.valore) || 0;
+        const segW = (val / rowTotal) * plotW;
+        const col = colorMap.get(d.voce);
+
+        const rect = svgEl("rect", {
+          x: curX,
+          y: barY,
+          width: segW,
+          height: barH,
+          fill: col,
+          stroke: "#ffffff",
+          "stroke-width": "1.5"
+        });
+        rect.addEventListener("mouseenter", (e) =>
+          showTip(e, `${row.codice} — ${d.voce}: ${val}%`)
+        );
+        rect.addEventListener("mousemove", moveTip);
+        rect.addEventListener("mouseleave", hideTip);
+        svg.appendChild(rect);
+
+        if (segW >= 34) {
+          const txt = svgEl("text", {
+            x: curX + segW / 2,
+            y: barY + 21,
+            "text-anchor": "middle",
+            "font-size": "11.5",
+            "font-weight": "600",
+            fill: "#ffffff"
+          });
+          txt.textContent = `${val}%`;
+          svg.appendChild(txt);
+        }
+
+        curX += segW;
+      });
     });
 
     container.innerHTML = "";
@@ -657,10 +835,9 @@ document.addEventListener("DOMContentLoaded", () => {
         fill: "#002677"
       });
       renderStacked100Chart("chart-capex-opex", g3.ripartizione_costi_percentuale);
-      renderHorizontalBarChart("chart-finanziamenti", g3.fonti_finanziamento_percentuale, {
+      renderPieChart("chart-finanziamenti", g3.fonti_finanziamento_percentuale, {
         unit: "%",
-        maxVal: 100,
-        fill: "#007C58"
+        summaryTitle: "Fonti di finanziamento (quote rilevate)"
       });
 
       const g4 = data.stakeholder_e_competenze;
@@ -690,16 +867,11 @@ document.addEventListener("DOMContentLoaded", () => {
         maxVal: 100,
         fill: "#002677"
       });
-      renderHorizontalBarChart("chart-ai-act-inaccettabile", g6.ai_act_rischio_inaccettabile_percentuale, {
-        unit: "%",
-        maxVal: 100,
-        fill: "#007C58"
-      });
-      renderHorizontalBarChart("chart-ai-act-alto-rischio", g6.ai_act_alto_rischio_percentuale, {
-        unit: "%",
-        maxVal: 100,
-        fill: "#007C58"
-      });
+      renderAiActStackedChart(
+        "chart-ai-act-combinato",
+        g6.ai_act_rischio_inaccettabile_percentuale,
+        g6.ai_act_alto_rischio_percentuale
+      );
     })
     .catch((err) => {
       console.error(err);
