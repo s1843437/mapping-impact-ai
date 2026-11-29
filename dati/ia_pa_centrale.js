@@ -40,13 +40,13 @@ document.addEventListener("DOMContentLoaded", () => {
       `<strong>Periodo di rilevazione:</strong> dal ${meta.periodo_rilevazione.inizio} al ${meta.periodo_rilevazione.fine}`,
       `<strong>Collaborazioni:</strong> ${meta.collaborazioni.join("; ")}`
     ];
-
+/*
     if (Array.isArray(meta.campione) && meta.campione.length > 0) {
       const sintesiCampione = meta.campione
         .map((item) => `${item.voce}: ${item.valore}`)
         .join(" · ");
       righe.push(`<strong>Campione e progetti:</strong> ${sintesiCampione}`);
-    }
+    }*/
 
     ul.innerHTML = righe.map((r) => `<li>${r}</li>`).join("");
   }
