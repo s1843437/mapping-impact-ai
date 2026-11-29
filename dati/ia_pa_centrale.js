@@ -374,6 +374,58 @@ document.addEventListener("DOMContentLoaded", () => {
     container.appendChild(svg);
   }
 
+  function renderWaffleChart(containerId, items, highlightVoce, nota) {
+    const container = document.getElementById(containerId);
+    if (!container || !Array.isArray(items) || items.length === 0) return;
+
+    const target = items.find((d) => d.voce === highlightVoce) || items[0];
+    const pct = Math.max(0, Math.min(100, Math.round(Number(target.valore) || 0)));
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "waffle-wrapper";
+
+    const grid = document.createElement("div");
+    grid.className = "waffle-grid";
+
+    for (let i = 0; i < 100; i++) {
+      const cell = document.createElement("div");
+      cell.className = `waffle-cell ${i < pct ? "filled" : ""}`;
+      cell.addEventListener("mouseenter", (e) =>
+        showTip(e, `${target.voce}: ${pct}% (${i < pct ? "Incluso" : "Non incluso"} — 1% per cella)`)
+      );
+      cell.addEventListener("mousemove", moveTip);
+      cell.addEventListener("mouseleave", hideTip);
+      grid.appendChild(cell);
+    }
+
+    const kpi = document.createElement("div");
+    kpi.className = "waffle-kpi";
+
+    const numEl = document.createElement("div");
+    numEl.className = "waffle-number";
+    numEl.textContent = `${pct}%`;
+
+    const titleEl = document.createElement("div");
+    const strongEl = document.createElement("strong");
+    strongEl.textContent = target.voce;
+    titleEl.appendChild(strongEl);
+
+    const descEl = document.createElement("p");
+    descEl.className = "chart-desc";
+    descEl.textContent =
+      nota || items.map((d) => `${d.voce}: ${d.valore}%`).join(" · ");
+
+    kpi.appendChild(numEl);
+    kpi.appendChild(titleEl);
+    kpi.appendChild(descEl);
+
+    wrapper.appendChild(grid);
+    wrapper.appendChild(kpi);
+
+    container.innerHTML = "";
+    container.appendChild(wrapper);
+  }
+
   function renderHorizontalBarChart(containerId, items, options = {}) {
     const container = document.getElementById(containerId);
     if (!container || !Array.isArray(items) || items.length === 0) return;
@@ -570,11 +622,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       renderStacked100Chart("chart-stato-progetti", g1.stato_progetti_percentuale);
       renderStacked100Chart("chart-estensione-geo", g1.estensione_geografica_percentuale);
-      renderHorizontalBarChart("chart-modello-impatto", g1.modello_impatto_percentuale, {
-        unit: "%",
-        maxVal: 100,
-        fill: "#002677"
-      });
+      renderStacked100Chart("chart-modello-impatto", g1.modello_impatto_percentuale);
       renderHorizontalBarChart("chart-cofog", g1.distribuzione_cofog_conteggio, {
         unit: "",
         fill: "#007C58"
@@ -596,7 +644,12 @@ document.addEventListener("DOMContentLoaded", () => {
         maxVal: 100,
         fill: "#007C58"
       });
-      renderStacked100Chart("chart-qualita-dati", g2.qualita_dati_iso_iec_25012_percentuale);
+      renderWaffleChart(
+        "chart-qualita-dati",
+        g2.qualita_dati_iso_iec_25012_percentuale,
+        "Conformità Totale",
+        "Quota con conformità totale allo standard ISO/IEC 25012 rispetto a conformità parziale e non conformità."
+      );
 
       const g3 = data.procurement_e_finanziamenti;
       renderHorizontalBarChart("chart-valori-economici", g3.valori_medi_economici, {
@@ -614,7 +667,12 @@ document.addEventListener("DOMContentLoaded", () => {
       renderStacked100Chart("chart-realizzazione", g4.modalita_realizzazione_percentuale);
 
       const g5 = data.impatto_e_kpi;
-      renderStacked100Chart("chart-kpi", g5.presenza_kpi_impatto_percentuale);
+      renderWaffleChart(
+        "chart-kpi",
+        g5.presenza_kpi_impatto_percentuale,
+        "Sì",
+        "Quota di progetti dotati di KPI formalizzati per misurare l'impatto (78% senza KPI)."
+      );
       renderHorizontalBarChart("chart-impatti-servizi", g5.impatti_attesi_servizi_percentuale, {
         unit: "%",
         maxVal: 100,
