@@ -131,6 +131,59 @@ footer {
 }
 
 
+/* Barra di navigazione in alto */
+.top-navbar {
+  background-color: #002677;
+  border-bottom: 3px solid #007C58;
+  position: sticky;
+  top: 0;
+  z-index: 900;
+}
+
+.top-navbar-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.nav-brand {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+.nav-links a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.nav-links a.nav-link-highlight {
+  background-color: #007C58;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+
 /* ==========================================================================
 /* ==========================================================================
 /* ==========================================================================
