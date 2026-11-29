@@ -1,0 +1,194 @@
+{
+  "metadati_indagine": {
+    "ente": "AgID – Agenzia per l'Italia Digitale",
+    "documento": "L'Intelligenza Artificiale nella Pubblica Amministrazione – Rapporto 2025. Ricognizione delle PA centrali",
+    "anno_pubblicazione": 2025,
+    "periodo_rilevazione": {
+      "inizio": "2024-09-25",
+      "fine": "2024-10-10"
+    },
+    "collaborazioni": [
+      "Osservatorio Agenda Digitale del Politecnico di Milano",
+      "Cassa Depositi e Prestiti S.p.A. (CDP) e programma InvestEU"
+    ],
+    "campione": [
+      { "voce": "Organizzazioni coinvolte", "valore": 142 },
+      { "voce": "Organizzazioni rispondenti", "valore": 108 },
+      { "voce": "Tasso di risposta (%)", "valore": 76 },
+      { "voce": "Enti con iniziative AI", "valore": 45 },
+      { "voce": "Progetti censiti totali", "valore": 120 },
+      { "voce": "Progetti su infrastrutture sociali e sostenibili", "valore": 50 },
+      { "voce": "Progetti in altri ambiti", "valore": 70 }
+    ]
+  },
+  "enti_e_progetti": {
+    "classificazione_enti_ipa_percentuale": [
+      { "voce": "Pubbliche Amministrazioni", "valore": 71 },
+      { "voce": "Società in Conto Economico Consolidato", "valore": 13 },
+      { "voce": "Gestori di Pubblici Servizi", "valore": 11 },
+      { "voce": "Enti Nazionali di Previdenza ed Assistenza Sociale", "valore": 4 }
+    ],
+    "ambiti_settoriali_enti_conteggio": [
+      { "voce": "Economia/Finanza", "valore": 8 },
+      { "voce": "Ricerca", "valore": 7 },
+      { "voce": "Trasporto", "valore": 5 },
+      { "voce": "Sanità", "valore": 5 },
+      { "voce": "Giustizia", "valore": 5 },
+      { "voce": "Servizi", "valore": 4 },
+      { "voce": "Energia", "valore": 3 },
+      { "voce": "Sicurezza", "valore": 2 },
+      { "voce": "Rifiuti", "valore": 2 },
+      { "voce": "Istruzione", "valore": 1 },
+      { "voce": "Lavoro", "valore": 1 },
+      { "voce": "Formazione", "valore": 1 },
+      { "voce": "Cultura", "valore": 1 }
+    ],
+    "obiettivi_principali_percentuale": [
+      { "voce": "Miglioramento dell'efficienza operativa", "valore": 42 },
+      { "voce": "Miglioramento della gestione e dell'analisi dei dati", "valore": 24 },
+      { "voce": "Miglioramento dell'accesso/erogazione ai servizi pubblici", "valore": 18 },
+      { "voce": "Miglioramento della sicurezza", "valore": 12 },
+      { "voce": "Monitoraggio dell'efficacia della spesa pubblica", "valore": 3 },
+      { "voce": "Promozione dell'inclusione sociale/tolleranza/rispetto", "valore": 2 }
+    ],
+    "stato_progetti_percentuale": [
+      { "voce": "Operativo", "valore": 53 },
+      { "voce": "Proof of Concept (PoC)", "valore": 36 },
+      { "voce": "Annunciato", "valore": 11 }
+    ],
+    "estensione_geografica_percentuale": [
+      { "voce": "Nazionale", "valore": 80 },
+      { "voce": "Sovranazionale", "valore": 13 },
+      { "voce": "Locale", "valore": 4 },
+      { "voce": "Regionale", "valore": 3 }
+    ],
+    "modello_impatto_percentuale": [
+      { "voce": "G2G (Government-to-Government)", "valore": 65 },
+      { "voce": "G2C (Government-to-Citizens)", "valore": 25 },
+      { "voce": "G2B (Government-to-Business)", "valore": 11 }
+    ],
+    "distribuzione_cofog_conteggio": [
+      { "voce": "Servizi generali della Pubblica Amministrazione", "valore": 65 },
+      { "voce": "Affari economici", "valore": 15 },
+      { "voce": "Sanità", "valore": 11 },
+      { "voce": "Ordine pubblico e sicurezza", "valore": 10 },
+      { "voce": "Protezione sociale", "valore": 7 },
+      { "voce": "Istruzione", "valore": 2 },
+      { "voce": "Protezione dell'ambiente", "valore": 2 },
+      { "voce": "Abitazione e assetto territoriale", "valore": 1 },
+      { "voce": "Difesa", "valore": 1 }
+    ]
+  },
+  "tecnologie_e_dati": {
+    "ambiti_applicativi_percentuale": [
+      { "voce": "Analisi e classificazione testi", "valore": 60 },
+      { "voce": "Linguaggio generativo", "valore": 44 },
+      { "voce": "Supporto decisionale e ottimizzazioni", "valore": 41 },
+      { "voce": "Analisi predittiva", "valore": 39 },
+      { "voce": "Analisi immagini e video", "valore": 19 },
+      { "voce": "Orchestrazione dei processi", "valore": 15 },
+      { "voce": "Sistemi di raccomandazioni", "valore": 10 },
+      { "voce": "Design e ingegneria generativa", "valore": 6 },
+      { "voce": "Generazione immagini, video e audio", "valore": 5 },
+      { "voce": "Analisi audio (senza linguaggio)", "valore": 5 },
+      { "voce": "Robot intelligenti", "valore": 3 },
+      { "voce": "Oggetti intelligenti", "valore": 3 }
+    ],
+    "campi_ia_percentuale": [
+      { "voce": "Machine Learning tradizionale", "valore": 53 },
+      { "voce": "Modelli di AI generativa", "valore": 43 },
+      { "voce": "Machine Learning basato su Deep Learning", "valore": 39 },
+      { "voce": "Modellazione matematico-statistica", "valore": 32 }
+    ],
+    "fonti_dati_addestramento_percentuale": [
+      { "voce": "Banche dati interne dell'ente", "valore": 76 },
+      { "voce": "Banche dati esterne", "valore": 27 },
+      { "voce": "Collaborazioni con altre istituzioni", "valore": 19 },
+      { "voce": "No addestramento", "valore": 7 }
+    ],
+    "qualita_dati_iso_iec_25012_percentuale": [
+      { "voce": "Non conforme", "valore": 45 },
+      { "voce": "Conformità Totale", "valore": 42 },
+      { "voce": "Conformità Parziale", "valore": 13 }
+    ]
+  },
+  "procurement_e_finanziamenti": {
+    "valori_medi_economici": [
+      { "voce": "Valore medio contratto (mln €)", "valore": 18.7 },
+      { "voce": "Valore medio progetto (mln €)", "valore": 3.2 }
+    ],
+    "ripartizione_costi_percentuale": [
+      { "voce": "Capex", "valore": 62 },
+      { "voce": "Opex", "valore": 38 }
+    ],
+    "fonti_finanziamento_percentuale": [
+      { "voce": "Fondi di bilancio", "valore": 48 },
+      { "voce": "Fondi PNRR", "valore": 26 },
+      { "voce": "Fondi gestiti da amministrazioni italiane", "valore": 11 },
+      { "voce": "Non so", "valore": 9 },
+      { "voce": "Fondi gestiti direttamente dalla Commissione Europea", "valore": 8 },
+      { "voce": "Altri Fondi UE", "valore": 2 }
+    ]
+  },
+  "stakeholder_e_competenze": {
+    "modalita_realizzazione_percentuale": [
+      { "voce": "Realizzazione esterna", "valore": 53 },
+      { "voce": "Realizzazione interna", "valore": 47 }
+    ]
+  },
+  "impatto_e_kpi": {
+    "presenza_kpi_impatto_percentuale": [
+      { "voce": "No", "valore": 78 },
+      { "voce": "Sì", "valore": 22 }
+    ],
+    "impatti_attesi_servizi_percentuale": [
+      { "voce": "Servizi pubblici più reattivi, efficienti ed economici", "valore": 50 },
+      { "voce": "Aumento della qualità delle informazioni e dei servizi pubblici", "valore": 46 },
+      { "voce": "Servizi incentrati sul cittadino", "valore": 28 },
+      { "voce": "Nessuno delle precedenti", "valore": 18 },
+      { "voce": "Servizi personalizzati", "valore": 18 }
+    ],
+    "impatti_attesi_amministrazione_percentuale": [
+      { "voce": "Aumento della qualità dei processi e dei sistemi esistenti", "valore": 60 },
+      { "voce": "Miglior efficienza amministrativa", "valore": 50 },
+      { "voce": "Potenziamento (augmentation) delle attività tradizionali", "valore": 43 },
+      { "voce": "Riduzione dei costi", "valore": 37 },
+      { "voce": "Migliore collaborazione e comunicazione", "valore": 33 },
+      { "voce": "Reattività dell'operatività governativa", "valore": 29 },
+      { "voce": "Migliore gestione delle risorse pubbliche", "valore": 28 },
+      { "voce": "Sostituzione (totale o parziale) di attività tradizionali", "valore": 23 },
+      { "voce": "Nessuna delle precedenti", "valore": 9 }
+    ]
+  },
+  "criticita_e_ai_act": {
+    "criticita_riscontrate_percentuale": [
+      { "voce": "Nessuna criticità", "valore": 39 },
+      { "voce": "Qualità/Disponibilità dei dati", "valore": 14 },
+      { "voce": "Tecnologia/Addestramento modello", "valore": 12 },
+      { "voce": "Definizione requisiti/Tempistiche", "valore": 8 },
+      { "voce": "Competenze Stakeholder/Utenti", "valore": 7 },
+      { "voce": "Qualità/Efficacia output", "valore": 5 },
+      { "voce": "Integrazione sistemi esistenti", "valore": 4 },
+      { "voce": "Privacy e protezione dati", "valore": 4 },
+      { "voce": "Volumi di dati", "valore": 4 },
+      { "voce": "Conformità normativa", "valore": 1 },
+      { "voce": "Processi interni", "valore": 1 },
+      { "voce": "Procurement", "valore": 1 }
+    ],
+    "ai_act_rischio_inaccettabile_percentuale": [
+      { "voce": "Nessuna delle precedenti", "valore": 96 },
+      { "voce": "Profilazione per rischio reato senza valutazione umana", "valore": 4 },
+      { "voce": "Riconoscimento emozioni in ambiti sensibili", "valore": 1 }
+    ],
+    "ai_act_alto_rischio_percentuale": [
+      { "voce": "Nessuna delle precedenti", "valore": 88 },
+      { "voce": "Infrastrutture critiche", "valore": 3 },
+      { "voce": "Amministrazione della giustizia e processi democratici", "valore": 3 },
+      { "voce": "Occupazione e gestione lavoratori", "valore": 2 },
+      { "voce": "Componenti di sicurezza dei prodotti", "valore": 2 },
+      { "voce": "Applicazione della legge (diritti fondamentali)", "valore": 2 },
+      { "voce": "Istruzione o formazione professionale", "valore": 1 },
+      { "voce": "Servizi privati e pubblici essenziali", "valore": 1 }
+    ]
+  }
+}
