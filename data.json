@@ -95,9 +95,8 @@
     { "label": "Citizen Services & Chatbots", "value": 29 },
     { "label": "Cybersecurity & Compliance", "value": 19 },
     { "label": "Policy & Decision Support", "value": 14 }
-  ]
-},
-"line_chart": {
+  ],
+  "line_chart": {
     "years": ["2020", "2021", "2022", "2023", "2024", "2025", "2026"],
     "series": [
       { "name": "Central & Regional PA", "values": [18, 24, 33, 45, 58, 69, 78] },
@@ -122,7 +121,7 @@
   "ridgeline": [
     { "period": "2021", "values": [15, 20, 24, 28, 31, 35, 39, 44, 48] },
     { "period": "2022", "values": [22, 27, 32, 36, 40, 44, 49, 53, 58] },
-    { "period": "2024", "period_label": "2024", "values": [35, 42, 47, 52, 56, 61, 66, 71, 76] },
+    { "period": "2024", "values": [35, 42, 47, 52, 56, 61, 66, 71, 76] },
     { "period": "2026", "values": [48, 55, 60, 65, 70, 74, 79, 84, 89] }
   ],
   "area_chart": {
@@ -145,3 +144,4 @@
     { "entity": "Entity I (Local)", "x": 29, "y": 24, "tier": "Local" },
     { "entity": "Entity J (Central)", "x": 88, "y": 83, "tier": "Central" }
   ]
+}
