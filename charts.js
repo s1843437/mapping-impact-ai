@@ -48,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
             renderLineChart(data.line_chart);
             renderBoxplotJitter(data.boxplot_jitter);
             renderRidgeline(data.ridgeline);
+            renderViolinPlot(data.violin_plot || data.boxplot_jitter);
             renderAreaChart(data.area_chart);
             renderScatterPlot(data.scatter_plot);
         })
@@ -953,6 +954,117 @@ document.addEventListener("DOMContentLoaded", () => {
                 "font-weight": "600", fill: "#2b2b2b"
             });
             lbl.textContent = r.period;
+            svg.appendChild(lbl);
+        });
+
+        container.appendChild(svg);
+    }
+
+    // Violin Plot (Symmetrical Density + Median)
+    function renderViolinPlot(groups) {
+        const container = document.getElementById("chart-violin");
+        if (!container || !Array.isArray(groups) || groups.length === 0) return;
+
+        const width = 760;
+        const height = 310;
+        const margin = { top: 20, right: 25, bottom: 45, left: 48 };
+        const plotW = width - margin.left - margin.right;
+        const plotH = height - margin.top - margin.bottom;
+        const maxVal = 100;
+
+        const svg = svgEl("svg", { viewBox: `0 0 ${width} ${height}` });
+
+        [0, 25, 50, 75, 100].forEach((tick) => {
+            const y = margin.top + plotH - (tick / maxVal) * plotH;
+            svg.appendChild(svgEl("line", {
+                x1: margin.left, y1: y, x2: width - margin.right, y2: y,
+                stroke: "#e2e8f0", "stroke-width": "1"
+            }));
+            const t = svgEl("text", {
+                x: margin.left - 8, y: y + 4,
+                "text-anchor": "end", "font-size": "11", fill: "#555"
+            });
+            t.textContent = `${tick}`;
+            svg.appendChild(t);
+        });
+
+        const medianOf = (sorted) => {
+            const mid = Math.floor(sorted.length / 2);
+            return sorted.length % 2 !== 0
+                ? sorted[mid]
+                : (sorted[mid - 1] + sorted[mid]) / 2;
+        };
+
+        const yAt = (v) => margin.top + plotH - (v / maxVal) * plotH;
+        const slotW = plotW / groups.length;
+        const maxHalfW = Math.min(56, slotW * 0.38);
+        const steps = 45;
+        const bandwidth = 8;
+
+        const groupDensities = groups.map((g) => {
+            const vals = (g.values || []).map(Number).filter((n) => !Number.isNaN(n)).sort((a, b) => a - b);
+            const samples = [];
+            for (let s = 0; s <= steps; s++) {
+                const v = (s / steps) * maxVal;
+                let kSum = 0;
+                vals.forEach((x) => {
+                    const z = (v - x) / bandwidth;
+                    kSum += Math.exp(-0.5 * z * z);
+                });
+                samples.push({ v, d: vals.length ? kSum / vals.length : 0 });
+            }
+            return { group: g.group, vals, samples, med: vals.length ? medianOf(vals) : 0 };
+        });
+
+        const peakD = Math.max(...groupDensities.flatMap((gd) => gd.samples.map((p) => p.d)), 0.05);
+
+        groupDensities.forEach((gd, idx) => {
+            if (!gd.vals.length) return;
+            const cx = margin.left + idx * slotW + slotW / 2;
+
+            const rightSide = gd.samples.map((p, i) => {
+                const halfW = (p.d / peakD) * maxHalfW;
+                return `${i === 0 ? "M" : "L"} ${cx + halfW} ${yAt(p.v)}`;
+            });
+
+            const leftSide = gd.samples.slice().reverse().map((p) => {
+                const halfW = (p.d / peakD) * maxHalfW;
+                return `L ${cx - halfW} ${yAt(p.v)}`;
+            });
+
+            const violinPath = `${rightSide.join(" ")} ${leftSide.join(" ")} Z`;
+            const fillCol = idx % 2 === 0 ? "#007C58" : "#002677";
+
+            const shape = svgEl("path", {
+                d: violinPath,
+                fill: fillCol,
+                "fill-opacity": "0.35",
+                stroke: fillCol,
+                "stroke-width": "2"
+            });
+            shape.addEventListener("mouseenter", (e) => showTip(e, `${gd.group} — Median: ${gd.med.toFixed(1)} (n=${gd.vals.length})`));
+            shape.addEventListener("mousemove", moveTip);
+            shape.addEventListener("mouseleave", hideTip);
+            svg.appendChild(shape);
+
+            const medHalfW = (() => {
+                const closest = gd.samples.reduce((best, cur) =>
+                    Math.abs(cur.v - gd.med) < Math.abs(best.v - gd.med) ? cur : best
+                );
+                return Math.max(8, (closest.d / peakD) * maxHalfW * 0.75);
+            })();
+
+            svg.appendChild(svgEl("line", {
+                x1: cx - medHalfW, y1: yAt(gd.med),
+                x2: cx + medHalfW, y2: yAt(gd.med),
+                stroke: "#002677", "stroke-width": "2.5"
+            }));
+
+            const lbl = svgEl("text", {
+                x: cx, y: height - 14,
+                "text-anchor": "middle", "font-size": "12", fill: "#2b2b2b"
+            });
+            lbl.textContent = gd.group;
             svg.appendChild(lbl);
         });
 
