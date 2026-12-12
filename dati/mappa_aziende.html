@@ -6,22 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mappa Aziende IA in Italia — Mapping the Impact of AI</title>
 
-  <!-- Font obbligatori da linee guida -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,600;1,400&family=Roboto+Slab:wght@400;700&display=swap"
-    rel="stylesheet"
-  />
+  <link rel="stylesheet" href="../style.css" />
 
-  <!-- Foglio di stile principale del sito -->
-  <link rel="stylesheet" href="style.css" />
-
-  <!-- Librerie D3.js e TopoJSON per la mappa vettoriale -->
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js" defer></script>
 
-  <!-- Stili dedicati alla mappa e ai controlli (nessuno stile inline su SVG) -->
   <style>
     .map-controls {
       display: flex;
@@ -264,19 +253,18 @@
 
   <nav class="top-navbar" aria-label="Navigazione principale">
     <div class="top-navbar-inner">
-      <a href="index.html" class="nav-brand">Mapping the Impact of AI</a>
+      <a href="../index.html" class="nav-brand">Mapping the Impact of AI</a>
       <div class="nav-links">
-        <a href="index.html#setup">Project</a>
-        <a href="index.html#comparison">Comparison</a>
-        <a href="index.html#temporal-distributions">Temporal Distribution</a>
-        <a href="dati/ia_pa_centrale.html" class="nav-link-highlight">IA PA Centrale (AgID 2025)</a>
+        <a href="../index.html#setup">Project</a>
+        <a href="../index.html#comparison">Comparison</a>
+        <a href="../index.html#temporal-distributions">Temporal Distribution</a>
+        <a href="ia_pa_centrale.html" class="nav-link-highlight">IA PA Centrale (AgID 2025)</a>
         <a href="mappa_aziende.html" class="nav-link-highlight">Mappa Aziende IA</a>
       </div>
     </div>
   </nav>
 
   <main>
-    <!-- Sezione 1: Mappa Interattiva -->
     <section id="mappa-italia-ia" aria-labelledby="titolo-mappa">
       <div class="data-disclaimer">
         <strong>Fonte dati:</strong>
@@ -288,7 +276,6 @@
         Esplora le 15 realtà con sede in Italia che sviluppano o integrano sistemi di IA e analisi dei dati per il tessuto produttivo. Clicca su una bolla o su una riga della tabella per ispezionare i dettagli.
       </p>
 
-      <!-- Controlli interattivi -->
       <div class="map-controls">
         <div class="control-group" role="group" aria-label="Filtra per settore">
           <span class="control-label">Settore:</span>
@@ -305,7 +292,6 @@
         </div>
       </div>
 
-      <!-- Griglia Mappa + Scheda Dettaglio -->
       <div class="map-grid">
         <div class="map-canvas-box">
           <div id="italy-map-container" role="img" aria-label="Mappa dell'Italia con la localizzazione delle 15 aziende leader nell'Intelligenza Artificiale"></div>
@@ -320,7 +306,6 @@
       </div>
     </section>
 
-    <!-- Sezione 2: Tabella Comparativa -->
     <section id="tabella-aziende" aria-labelledby="titolo-tabella">
       <h2 id="titolo-tabella">Elenco Completo delle 15 Aziende Mappate</h2>
       <p class="section-subtitle">
@@ -345,7 +330,6 @@
       </div>
     </section>
 
-    <!-- Sezione 3: Nota Metodologica (Come è costruito questo elenco) -->
     <section id="metodologia" aria-labelledby="titolo-metodologia">
       <h2 id="titolo-metodologia">Come è costruito questo elenco</h2>
       <div class="methodology-box" id="methodology-content">
@@ -361,23 +345,22 @@
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // Leggero offset radiale per evitare sovrapposizione nei poli con più aziende
       const cityOffsets = {
-        1: [0, 0],          // Reply - Torino
-        2: [-7, -5],        // Engineering - Roma
-        3: [-11, -9],       // Fastweb - Milano
-        4: [10, -8],        // Lutech - Milano
-        5: [-12, 7],        // JAKALA - Milano
-        6: [-5, -5],        // CRIF - Bologna
-        7: [11, 8],         // Avvale - Milano
-        8: [7, 5],          // Prometeia - Bologna
-        9: [0, -13],        // Assist Digital - Milano
-        10: [-9, 7],        // ICONSULTING - Casalecchio di Reno
-        11: [0, 0],         // Exprivia - Molfetta
-        12: [0, 13],        // SDG Group - Milano
-        13: [8, 6],         // Translated - Roma
-        14: [0, 0],         // OverIT - Fiume Veneto
-        15: [14, 0]         // Datapizza - Milano
+        1: [0, 0],
+        2: [-7, -5],
+        3: [-11, -9],
+        4: [10, -8],
+        5: [-12, 7],
+        6: [-5, -5],
+        7: [11, 8],
+        8: [7, 5],
+        9: [0, -13],
+        10: [-9, 7],
+        11: [0, 0],
+        12: [0, 13],
+        13: [8, 6],
+        14: [0, 0],
+        15: [14, 0]
       };
 
       let companies = [];
@@ -388,4 +371,307 @@
 
       const tooltip = document.getElementById("map-tooltip");
       const inspector = document.getElementById("company-inspector");
-      const tbody = document.getElementBy
+      const tbody = document.getElementById("companies-tbody");
+      const metricCaption = document.getElementById("map-metric-caption");
+      const methodologyContainer = document.getElementById("methodology-content");
+
+      function showTooltip(evt, html) {
+        tooltip.innerHTML = html;
+        tooltip.style.opacity = "1";
+        tooltip.style.left = `${evt.clientX + 12}px`;
+        tooltip.style.top = `${evt.clientY - 28}px`;
+      }
+
+      function moveTooltip(evt) {
+        tooltip.style.left = `${evt.clientX + 12}px`;
+        tooltip.style.top = `${evt.clientY - 28}px`;
+      }
+
+      function hideTooltip() {
+        tooltip.style.opacity = "0";
+      }
+
+      function matchesSector(c) {
+        if (activeSector === "ALL") return true;
+        if (activeSector === "Altro") {
+          return (
+            c.settore !== "Servizi e consulenza IT" &&
+            c.settore !== "Consulenza e servizi aziendali"
+          );
+        }
+        return c.settore === activeSector;
+      }
+
+      function updateInspector(c) {
+        selectedPos = c.posizione;
+        inspector.innerHTML = `
+          <span class="inspector-rank">#${c.posizione} in classifica</span>
+          <h3>${c.azienda}</h3>
+          <div class="inspector-highlight">${c.evidenza_ricavi}</div>
+          <p>${c.descrizione}</p>
+          <ul class="inspector-meta">
+            <li><strong>Settore:</strong> ${c.settore}</li>
+            <li><strong>Sede principale:</strong> ${c.sede} (${c.regione})</li>
+            <li><strong>Dipendenti:</strong> ${c.dipendenti.toLocaleString("it-IT")}</li>
+            <li><strong>Anno di fondazione:</strong> ${c.fondazione}</li>
+            <li><strong>Sito web:</strong> <a href="${c.url}" target="_blank" rel="noopener">${c.dominio}</a></li>
+          </ul>
+        `;
+
+        document.querySelectorAll(".company-bubble").forEach((el) => {
+          el.classList.toggle("selected", Number(el.dataset.pos) === selectedPos);
+        });
+        document.querySelectorAll("#companies-tbody tr").forEach((tr) => {
+          tr.classList.toggle("selected-row", Number(tr.dataset.pos) === selectedPos);
+        });
+      }
+
+      function renderTable() {
+        const filtered = companies.filter(matchesSector).sort((a, b) => {
+          const valA = a[sortState.key];
+          const valB = b[sortState.key];
+          if (typeof valA === "number" && typeof valB === "number") {
+            return sortState.asc ? valA - valB : valB - valA;
+          }
+          return sortState.asc
+            ? String(valA).localeCompare(String(valB), "it")
+            : String(valB).localeCompare(String(valA), "it");
+        });
+
+        tbody.innerHTML = "";
+        filtered.forEach((c) => {
+          const tr = document.createElement("tr");
+          tr.dataset.pos = c.posizione;
+          if (c.posizione === selectedPos) tr.classList.add("selected-row");
+          tr.innerHTML = `
+            <td><strong>#${c.posizione}</strong></td>
+            <td>
+              <strong>${c.azienda}</strong><br />
+              <small><a href="${c.url}" target="_blank" rel="noopener">${c.dominio}</a></small>
+            </td>
+            <td><span class="badge-sector">${c.settore}</span></td>
+            <td>${c.sede}</td>
+            <td>${c.dipendenti.toLocaleString("it-IT")}</td>
+            <td>${c.fondazione}</td>
+          `;
+          tr.addEventListener("click", () => updateInspector(c));
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderMethodology(meta) {
+        if (!meta || !Array.isArray(meta.come_e_costruito)) return;
+        methodologyContainer.innerHTML =
+          meta.come_e_costruito.map((p) => `<p>${p}</p>`).join("") +
+          `<p><strong>${meta.data_pubblicazione}. Ultimo aggiornamento: 10 dicembre 2026.</strong></p>`;
+      }
+
+      Promise.all([
+        fetch("aziende_ia_italia.json").then((res) => {
+          if (!res.ok) throw new Error("Impossibile caricare dati/aziende_ia_italia.json");
+          return res.json();
+        }),
+        fetch("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json")
+          .then((res) => res.json())
+          .catch(() => null)
+      ])
+        .then(([dataset, worldData]) => {
+          companies = dataset.aziende || [];
+          renderMethodology(dataset.metadati);
+          initMap(worldData);
+          if (companies.length > 0) {
+            updateInspector(companies[0]);
+          }
+          renderTable();
+        })
+        .catch((err) => {
+          console.error(err);
+          inspector.innerHTML =
+            "<p>Impossibile caricare <code>dati/aziende_ia_italia.json</code>. Verifica che il file JSON sia in <code>dati/aziende_ia_italia.json</code> e che la pagina sia servita via HTTP/GitHub Pages.</p>";
+        });
+
+      function initMap(worldData) {
+        const mapContainer = document.getElementById("italy-map-container");
+        const width = 560;
+        const height = 640;
+
+        const svg = d3
+          .select(mapContainer)
+          .append("svg")
+          .attr("viewBox", `0 0 ${width} ${height}`)
+          .attr("class", "map-svg");
+
+        const projection = d3
+          .geoAlbers()
+          .center([0, 41.9])
+          .rotate([-12.5, 0])
+          .parallels([37.5, 46.5])
+          .scale(3100)
+          .translate([width / 2, height / 2]);
+
+        const pathGenerator = d3.geoPath().projection(projection);
+        const graticule = d3.geoGraticule().step([2, 2]);
+
+        svg
+          .append("path")
+          .datum(graticule())
+          .attr("class", "italy-graticule")
+          .attr("d", pathGenerator);
+
+        const landLayer = svg.append("g").attr("class", "layer-land");
+        const bubblesLayer = svg.append("g").attr("class", "layer-bubbles");
+        const labelsLayer = svg.append("g").attr("class", "layer-labels");
+
+        if (worldData) {
+          const countries = topojson.feature(
+            worldData,
+            worldData.objects.countries
+          ).features;
+          const italy = countries.filter(
+            (f) => String(f.id) === "380" || (f.properties && f.properties.name === "Italy")
+          );
+
+          landLayer
+            .selectAll("path")
+            .data(italy)
+            .enter()
+            .append("path")
+            .attr("class", "italy-land")
+            .attr("d", pathGenerator);
+        }
+
+        const radiusEmployees = d3
+          .scaleSqrt()
+          .domain([0, d3.max(companies, (d) => d.dipendenti) || 18000])
+          .range([5.5, 22]);
+
+        const radiusRevenue = d3
+          .scaleSqrt()
+          .domain([0, d3.max(companies, (d) => d.ricavi_mln_eur || 0) || 2500])
+          .range([5.5, 22]);
+
+        function getRadius(d) {
+          if (activeMetric === "dipendenti") {
+            return radiusEmployees(d.dipendenti);
+          }
+          return d.ricavi_mln_eur ? radiusRevenue(d.ricavi_mln_eur) : 5.5;
+        }
+
+        function getBubbleClasses(d) {
+          const classes = ["company-bubble"];
+          if (d.posizione === selectedPos) classes.push("selected");
+          if (!matchesSector(d)) classes.push("dimmed");
+          if (activeMetric === "ricavi_mln_eur" && d.ricavi_mln_eur === null) {
+            classes.push("no-revenue-data");
+          }
+          return classes.join(" ");
+        }
+
+        const sortedForDraw = [...companies].sort((a, b) => b.dipendenti - a.dipendenti);
+
+        bubblesLayer
+          .selectAll("circle")
+          .data(sortedForDraw, (d) => d.posizione)
+          .enter()
+          .append("circle")
+          .attr("class", (d) => getBubbleClasses(d))
+          .attr("data-pos", (d) => d.posizione)
+          .attr("cx", (d) => {
+            const coords = projection([d.lon, d.lat]);
+            const off = cityOffsets[d.posizione] || [0, 0];
+            return coords[0] + off[0];
+          })
+          .attr("cy", (d) => {
+            const coords = projection([d.lon, d.lat]);
+            const off = cityOffsets[d.posizione] || [0, 0];
+            return coords[1] + off[1];
+          })
+          .attr("r", (d) => getRadius(d))
+          .on("mouseenter", (event, d) => {
+            const metricLine =
+              activeMetric === "dipendenti"
+                ? `Dipendenti: ${d.dipendenti.toLocaleString("it-IT")}`
+                : d.ricavi_mln_eur
+                  ? `Fatturato / Ricavi: ${d.ricavi_mln_eur.toLocaleString("it-IT")} mln €`
+                  : `Bilancio comparabile: n.d. (${d.evidenza_ricavi})`;
+            showTooltip(
+              event,
+              `<strong>#${d.posizione} ${d.azienda}</strong> (${d.sede})<br/>${metricLine}`
+            );
+          })
+          .on("mousemove", moveTooltip)
+          .on("mouseleave", hideTooltip)
+          .on("click", (_, d) => {
+            updateInspector(d);
+          });
+
+        const hubs = [
+          { name: "Torino", lon: 7.6869, lat: 45.0703, dx: -44, dy: 4 },
+          { name: "Milano (7)", lon: 9.1900, lat: 45.4642, dx: 18, dy: -12 },
+          { name: "Fiume Veneto", lon: 12.7317, lat: 45.9277, dx: 10, dy: 3 },
+          { name: "Bologna (3)", lon: 11.3426, lat: 44.4949, dx: 14, dy: 4 },
+          { name: "Roma (2)", lon: 12.4964, lat: 41.9028, dx: 15, dy: 4 },
+          { name: "Molfetta", lon: 16.5982, lat: 41.2015, dx: 10, dy: 4 }
+        ];
+
+        labelsLayer
+          .selectAll("text")
+          .data(hubs)
+          .enter()
+          .append("text")
+          .attr("class", "city-label")
+          .attr("x", (h) => projection([h.lon, h.lat])[0] + h.dx)
+          .attr("y", (h) => projection([h.lon, h.lat])[1] + h.dy)
+          .text((h) => h.name);
+
+        function refreshBubbles() {
+          bubblesLayer
+            .selectAll(".company-bubble")
+            .transition()
+            .duration(250)
+            .attr("r", (d) => getRadius(d))
+            .attr("class", (d) => getBubbleClasses(d));
+        }
+
+        document.querySelectorAll("[data-sector]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-sector]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeSector = btn.dataset.sector;
+            refreshBubbles();
+            renderTable();
+          });
+        });
+
+        document.querySelectorAll("[data-metric]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-metric]").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeMetric = btn.dataset.metric;
+            metricCaption.textContent =
+              activeMetric === "dipendenti"
+                ? "Raggio proporzionale al numero di dipendenti dichiarati (scala radice quadrata per preservare la proporzionalità d'area)."
+                : "Raggio proporzionale ai ricavi/fatturato pubblicati in mln € (in grigio tratteggiato le aziende senza bilancio comparabile).";
+            refreshBubbles();
+          });
+        });
+      }
+
+      document.querySelectorAll("#companies-table th[data-sort]").forEach((th) => {
+        th.addEventListener("click", () => {
+          const key = th.dataset.sort;
+          if (sortState.key === key) {
+            sortState.asc = !sortState.asc;
+          } else {
+            sortState.key = key;
+            sortState.asc = true;
+          }
+          renderTable();
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>
