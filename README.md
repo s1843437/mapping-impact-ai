@@ -29,6 +29,7 @@ mapping-impact-ai/
     ├── fonti/                      # Official source documents (AgID 2025 report PDF)
     └── grafici/
         └── ia_pa_centrale.json     # Processed JSON data for central PA charts
+```
 
 ## Data Sources
 
@@ -47,7 +48,9 @@ mapping-impact-ai/
 
 Because the pages load JSON files via `fetch()`, serve the repository over HTTP rather than opening files directly via `file://`:
 
+```bash
 python -m http.server 8000
+```
 
 Then open `http://localhost:8000/` in your browser.
 
