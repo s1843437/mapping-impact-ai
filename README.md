@@ -1,13 +1,13 @@
 # Mapping the Impact of AI
 
-Data-driven storytelling website developed for the Data Visualization course (Università di Genova — Scuola di Scienze MFN), published via GitHub Pages[cite: 3, 4, 6, 7].
+Data-driven storytelling website developed for the Data Visualization course at the University of Genoa (Scuola di Scienze MFN), published via GitHub Pages.
 
 - **Live website:** https://s1843437.github.io/mapping-impact-ai/
 - **Repository:** https://github.com/s1843437/mapping-impact-ai
 
-## Project Overview
+## Overview
 
-The website explores the adoption, governance, and impact of Artificial Intelligence across public administrations and organizations, combining interactive charts, a dedicated view on Italy's central PA (AgID 2025), and a map of Italian AI companies[cite: 1, 3, 4, 5, 6, 7].
+The project explores the adoption, governance, and impact of Artificial Intelligence across public administrations and organizations, combining interactive charts, a dedicated view on Italy's central PA (AgID 2025), and a map of Italian AI companies.
 
 ## Repository Structure
 
