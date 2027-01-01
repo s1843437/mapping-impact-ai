@@ -11,6 +11,7 @@ The project explores the adoption, governance, and impact of Artificial Intellig
 
 ## Repository Structure
 
+```text
 mapping-impact-ai/
 ├── index.html                      # Main page (hero/framing, overview, comparison & distributions)
 ├── style.css                       # Shared stylesheet (UniGe palette, typography, SVG/chart rules)
