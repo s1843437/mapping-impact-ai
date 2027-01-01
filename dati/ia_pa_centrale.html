@@ -20,11 +20,12 @@
   <main>
     <!-- METADATI E FONTI PRIMA DEI GRAFICI -->
     <section id="fonti-metadati" aria-labelledby="titolo-metadati">
-      <div class="data-disclaimer">
+     <div class="data-disclaimer">
         <strong>Fonte ufficiale verificata:</strong><br>
         AgID – Agenzia per l'Italia Digitale, <em>L'Intelligenza Artificiale nella Pubblica Amministrazione – Rapporto 2025. Ricognizione delle PA centrali</em> <br>
         (rilevazione 25 settembre – 10 ottobre 2024, in collaborazione con Osservatorio Agenda Digitale del Politecnico di Milano, CDP e programma InvestEU).<br>
-        File sorgente: <code>dati/grafici/ia_pa_centrale.json</code>.
+        File sorgente: <code>dati/grafici/ia_pa_centrale.json</code>.<br>
+        <strong>Nota metodologica e limiti:</strong> l'estrazione e la strutturazione dei dati dal PDF del rapporto AgID 2025 (<code>AGID_Ricognizione_Progetti_AI_Rapporto_2025_V_2_2_10giu25.pdf</code>) nel file JSON sono state assistite da Gemini (via chat/notebook), senza script di preprocessing automatizzati nel repository; ciò limita la riproducibilità automatica diretta dai file grezzi. Autrice: <strong>Enrica Bongio</strong> (progetto individuale).
       </div>
 
       <h2 id="titolo-metadati">Quadro dell'Indagine e Campione</h2>
@@ -207,8 +208,8 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p>Università degli Studi di Genova (UniGe) — Data Visualization | Fonte dati: AgID Rapporto 2025</p>
+ <footer class="site-footer">
+    <p>&copy; 2026 — Enrica Bongio | Università degli Studi di Genova (UniGe) — Data Visualization | Fonte dati: AgID Rapporto 2025</p>
   </footer>
 
   <div id="tooltip" class="chart-tooltip" hidden></div>
