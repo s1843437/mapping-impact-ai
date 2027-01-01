@@ -288,6 +288,48 @@
         </section>
 
 
+        <section id="methodology" class="section-container">
+  <h2>Methodology &amp; Data Sources</h2>
+  <p>
+    This project explores the adoption, governance, and impact of Artificial Intelligence in the Public Administration and across Italian companies, combining interactive visualizations built with HTML, CSS, JavaScript, and D3.js.
+  </p>
+
+  <h3>Data Sources</h3>
+  <ul>
+    <li>
+      <strong>AgID (Agenzia per l'Italia Digitale):</strong> <em>L'Intelligenza Artificiale nella Pubblica Amministrazione – Rapporto 2025</em> (archived in <code>dati/fonti/AGID_Ricognizione_Progetti_AI_Rapporto_2025_V_2_2_10giu25.pdf</code>).
+    </li>
+    <li>
+      <strong>European Commission, Joint Research Centre (2025):</strong> <em>PSTW: GenAI4PA latest dataset of selected guidelines and policies</em> [Dataset]. doi: 10.2905/JRC.1N0QSGG, PID: <code>http://data.europa.eu/89h/7c138d97-f987-4364-b501-dc40442085ed</code>.
+    </li>
+    <li>
+      <strong>European Commission, Joint Research Centre (2023):</strong> <em>PSTW: Public Sector Tech Watch latest dataset of selected cases</em> [Dataset]. doi: 10.2905/JRC.J1MWC9R, PID: <code>http://data.europa.eu/89h/e8e7bddd-8510-4936-9fa6-7e1b399cbd92</code>.
+    </li>
+    <li>
+      <strong>Italian AI Companies Map:</strong> Records, metadata, and notes stored in <code>dati/aziende_ia_italia.json</code>.
+    </li>
+    <li>
+      <strong>Additional Institutional References:</strong> Istat, Eurostat, EU AI Act Service Desk, United Nations, OECD.AI, Stanford HAI AI Index, Hugging Face Anthropic Economic Index, and Our World in Data.
+    </li>
+  </ul>
+
+  <h3>Data Processing &amp; Extraction</h3>
+  <p>
+    All datasets consumed by the charts are stored locally in JSON format (<code>data.json</code>, <code>dati/grafici/ia_pa_centrale.json</code>, and <code>dati/aziende_ia_italia.json</code>). Data extraction and structuring from the AgID 2025 report PDF (<code>AGID_Ricognizione_Progetti_AI_Rapporto_2025_V_2_2_10giu25.pdf</code>) into JSON files were assisted by Gemini (via chat/notebook), with no automated preprocessing script included in the repository.
+  </p>
+
+  <h3>Limitations &amp; Uncertainty</h3>
+  <ul>
+    <li>Manual and chat-assisted extraction limits automated reproducibility directly from raw source files.</li>
+    <li>Some secondary datasets contain incomplete records or irregular update frequencies; missing values are excluded or noted explicitly where applicable.</li>
+  </ul>
+
+  <h3>Author</h3>
+  <p>
+    <strong>Enrica Bongio</strong> — Individual project developed for the Data Visualization course (Università di Genova, Scuola di Scienze MFN).
+  </p>
+</section>
+
         <!-- Pagine/sezioni successive  -->
         <!-- 
         <section id="section-page-1">
